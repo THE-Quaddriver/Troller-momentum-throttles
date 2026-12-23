@@ -1,0 +1,18 @@
+# Troller Autopulse Model 34 (Momentum) — Architecture & Rebuild Reference
+
+This note summarizes the key circuit differences and rebuild BOM for the **Troller Model 34** (single-cab Autopulse with Momentum & Brake) to accompany the published schematic in this repository.
+
+## Key Circuit Differences vs. Non-Momentum Models
+* **Factory Collector Filtering:** Unlike the base Transpak models, momentum-equipped Troller units include a **470 µF** electrolytic filter capacitor across the bridge rectifier collector supply rail from the factory.
+* **Momentum Voltage Storage:** Uses a **220 µF** electrolytic capacitor in the base control/RC timing network to store control voltage for realistic acceleration inertia and dynamic braking coast-down.
+* **Factory Power Indicator:** Momentum units include a front-panel power indicator lamp from the factory.
+
+## Recommended Rebuild & Reliability BOM (Per Cab)
+
+| Qty | Component / Part | Specification / Rating | Circuit Location & Notes |
+| :-: | :--- | :--- | :--- |
+| **1** | **MN2488** (or heavy TO-220/TO-3P Darlington) | High-SOA NPN Darlington | Replaces stock pass transistor; hard-mount with Sil-Pad & M3 screw |
+| **1** | **Electrolytic Capacitor (Collector Filter)** | `470 µF`, `35 V`, `105°C`, high-ripple | Replaces aged factory collector supply cap across bridge `(+)/(-)` |
+| **1** | **Electrolytic Capacitor (Momentum Tank)** | `220 µF`, `25 V–35 V`, `105°C`, low-leakage | Replaces factory momentum timing/storage cap *(low leakage critical for steady coast)* |
+| **1** | **UF4007 Ultrafast Diode** | `1000 V`, `1 A`, `75 ns` ultrafast recovery | Added across Emitter-to-Collector (**Anode to E, Cathode to C**) for flywheel back-EMF protection |
+| **1** | **Metal-Film Resistor** | `220 Ω`, `1 W–2 W`, flameproof | Replaces 1/2 W carbon-comp Autopulse injection resistor |
